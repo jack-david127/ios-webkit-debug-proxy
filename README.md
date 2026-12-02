@@ -1,41 +1,4 @@
-# iOS WebKit Debug Proxy
 
-The ios_webkit_debug_proxy (aka _iwdp_) proxies requests from usbmuxd daemon over a websocket connection, allowing developers to send commands to MobileSafari and UIWebViews on real and simulated iOS devices.
-
-## Installation
-
-iOS WebKit Debug Proxy works on Linux, MacOS & Windows.
-
-### MacOS
-
-It's easiest to install with [homebrew](http://brew.sh/):
-
-```
-brew install ios-webkit-debug-proxy
-```
-### Windows
-It's easiest to install with [scoop](http://scoop.sh/):
-```
-scoop bucket add extras
-scoop install ios-webkit-debug-proxy
-```
-Note: you also need the latest version of [iTunes](https://www.apple.com/il/itunes/download/) installed.
-
-### Linux
-
-Install dependencies available in apt repository:
-```stop
-sudo apt-get install autoconf automake libusb-dev libusb-1.0-0-dev libplist-dev libtool libssl-dev
-```
-
-Build and install dependencies that require more recent versions:
-- [libplist](https://github.com/libimobiledevice/libplist)
-- [libimobiledevice-glue](https://github.com/libimobiledevice/libimobiledevice-glue)
-- [libusbmuxd](https://github.com/libimobiledevice/libusbmuxd)
-- [libimobiledevice](https://github.com/libimobiledevice/libimobiledevice)
-- [usbmuxd](https://github.com/libimobiledevice/usbmuxd)
-
-#### Fedora specific  
 
 Install dependencies:  
 ```stop
