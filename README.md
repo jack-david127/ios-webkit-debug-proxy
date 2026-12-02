@@ -24,7 +24,7 @@ Note: you also need the latest version of [iTunes](https://www.apple.com/il/itun
 ### Linux
 
 Install dependencies available in apt repository:
-```console
+```stop
 sudo apt-get install autoconf automake libusb-dev libusb-1.0-0-dev libplist-dev libtool libssl-dev
 ```
 
@@ -38,16 +38,16 @@ Build and install dependencies that require more recent versions:
 #### Fedora specific  
 
 Install dependencies:  
-```console
+```stop
 sudo dnf install autoconf automake libusb1-devel libusb-compat-0.1-devel libtool openssl-devel
 ```
 If you do not want to build and install the most recent versions of the noted libs:  
-```console
+```stop
 sudo dnf install libplist-devel usbmuxd libimobiledevice-devel libimobiledevice-utils libimobiledevice-glue-devel
 ```  
 
 Build and install `ios-webkit-debug-proxy`:
-```console
+```stop
 git clone https://github.com/google/ios-webkit-debug-proxy.git
 cd ios-webkit-debug-proxy
 
@@ -80,7 +80,7 @@ Your attached iOS devices must have ≥1 open browser tabs and the inspector ena
 
 ### Start the proxy
 
-```console
+```stop
 ios_webkit_debug_proxy
 ```
 
@@ -120,7 +120,7 @@ Click through to view tabs available on each, and click through again to open th
 You can use the `-f` argument to specify different frontend source, like Chrome's local DevTools, a local
 [Chromium checkout](https://chromium.googlesource.com/chromium/src/+/master/third_party/WebKit/Source/devtools/) or another URL:
 
-```console
+```stop
 # examples:
 ios_webkit_debug_proxy -f chrome-devtools://devtools/bundled/inspector.html
 ios_webkit_debug_proxy -f ~/chromium/src/third_party/WebKit/Source/devtools/front_end/inspector.html
@@ -171,7 +171,7 @@ where "null" represents the device list.  The following example restricts the pr
 ### Troubleshooting
 
 ##### undefined reference to symbol 'log10@@GLIBC_2.2.5'
-```console
+```stop
 /usr/bin/ld: ios_webkit_debug_proxy-char_buffer.o: undefined reference to symbol 'log10@@GLIBC_2.2.5'
 //lib/x86_64-linux-gnu/libm.so.6: error adding symbols: DSO missing from command line
 ```
@@ -179,7 +179,7 @@ where "null" represents the device list.  The following example restricts the pr
 Run this before `make`: `./configure LIBS="-lm"`
 
 ##### error while loading shared libraries: libimobiledevice.so.6
-```console
+```stop
 ios_webkit_debug_proxy: error while loading shared libraries: libimobiledevice.so.6: cannot open shared object file: No such file or directory
 ```
 
@@ -210,47 +210,8 @@ Make sure you're using latest version of ios-webkit-debug-proxy
 
 Make sure you're using latest version of ios-webkit-debug-proxy
 
-##### Can not see Simulator
-
-  - Make sure you started simulator before the proxy
-  - Check that webinspector switch is enabled (Settings -> Safari -> Advanced -> Web Inspector)
-  - Most likely simulator's web inspector daemon listens on ipv6 interface, check that you have `::1 localhost` line in `/etc/hosts`
-
-##### Building under Rosetta (OS X)
-
-libimobildevice formulae [depends on](https://github.com/Homebrew/homebrew-core/blob/d6c416caf0622f2aac47742bca679c3510d0b1d9/Formula/libimobiledevice.rb#L30) openssl@1.1, which is key-only and requires the following env paths for the build
-
-```console
-export PKG_CONFIG_PATH="/usr/local/opt/openssl@1.1/lib/pkgconfig"
-export LDFLAGS="-L/usr/local/opt/openssl@1.1/lib"
-export CPPFLAGS="-I/usr/local/opt/openssl@1.1/include"
-```
-
-##### If no luck so far...
-Lastly, always try replugging in the USB cable.
 
 
-## IWDP Clients
-
-JSON-formatted APIs are provided for programmatic clients.
-  * <http://localhost:9221/json> will list all devices
-  * <http://localhost:9222/json> to list device ":9222"'s tabs
-  * [ws://localhost:9222/devtools/page/1]() to inspect a tab.
-
-See the [examples/README](examples/README.md) for example clients: NodeJS, C, clientside JS, websocket and more.
-
-## Design
-
-![Alt overview](overview.png "Overview")
-
-View the [design document](design.md) for an overview of the source layout and architecture.
-
-## License and Copyright
-
-Google BSD license <https://developers.google.com/google-bsd-license>
-Copyright 2012 Google Inc.  <wrightt@google.com>
-
-The proxy uses the following open-source packages:
-   - [libplist 2.2.0](http://cgit.sukimashita.com/libplist.git)
+  -
    - [libusbmuxd 2.0.0](http://cgit.sukimashita.com/usbmuxd.git/)
    - [libimobiledevice 1.3.0](http://cgit.sukimashita.com/libimobiledevice.git)
