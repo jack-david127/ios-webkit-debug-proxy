@@ -165,16 +165,6 @@ Check the device for [a prompt to trust the connected computer](http://i.stack.i
 
 or
 
-> Could not connect to lockdownd, error code -\<number\>. Exiting.
+> Could not connect to lockdownd, error code -\<\>. Exiting.
 
-Make sure you're using latest version of ios-webkit-debug-proxy
-
-##### Inspectable pages list is empty for iOS >= 12.2
-
-Make sure you're using latest version of ios-webkit-debug-proxy
-
-
-
-  -
-   - [libusbmuxd 2.0.0](http://cgit.sukimashita.com/usbmuxd.git/)
-   - [libimobiledevice 1.3.0](http://cgit.sukimashita.com/libimobiledevice.git)
+Make sure you're using latest version of ios-webkit-debug.
