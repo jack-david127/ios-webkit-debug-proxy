@@ -10,7 +10,7 @@ iOS WebKit Debug Proxy works on Linux, MacOS & Windows.
 
 It's easiest to install with [homebrew](http://brew.sh/):
 
-```console
+```
 brew install ios-webkit-debug-proxy
 ```
 ### Windows
